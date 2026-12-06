@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joe Barrett | Infrastructure engineer and AI operations</title><meta name="description" content="Joe Barrett, infrastructure and systems engineer in San Diego, CA, and how he runs a multi-agent AI team with written skills and approval controls.">
+<link rel="stylesheet" href="css/style.css"></head><body>
+
+<header class="top"><div class="wrap">
+<h1>Joe Barrett</h1>
+<p class="sub">Infrastructure and systems engineer. Linux, VMware, OpenShift, and production support. Working with a team of AI agents on real projects.</p>
+<p class="meta">San Diego, CA &nbsp;|&nbsp; Open to remote U.S. roles &nbsp;|&nbsp; <a style="color:#cfe0ff" href="https://www.linkedin.com/in/joseph-barrett-935859417">LinkedIn</a></p>
+</div></header>
+<nav class="bar"><div class="wrap"><a href="#microvote">MicroVote</a><a href="#about">About</a><a href="#team">AI team</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#cases">Case studies</a><a href="#projects">Projects</a><a href="#retired">Retired</a><a href="#claude">Claude</a><a href="#repos">Repositories</a></div></nav>
+<main class="wrap">
+<section id="microvote" style="padding-top:32px"><div class="card" style="border:2px solid var(--accent);padding:26px 28px;background:linear-gradient(180deg,#ffffff,#f1f6ff)">
+<span class="tag">Featured project</span> <span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fff1d6;color:#8a5300;border-radius:4px;padding:2px 8px">Early alpha</span> <span style="color:#8a5300;font-size:.85rem;font-weight:600">Early alpha, in progress</span>
+<h2 style="margin-top:8px">MicroVote: constituents' will, visible to officials in real time</h2>
+<p style="font-size:1.02rem">MicroVote is a planned civic app for real-time micro voting. The idea is simple: what constituents want should be visible to the officials who represent them, as it happens, not months later. The code in the repository is the start of that system. Each voter is meant to be a unique, verified adult. Each ballot is a signed record on a public ledger, so anyone can recount it. Polls are tied to a jurisdiction, such as a congressional district, and live tallies are served through an API. Votes are advisory polling, not official or binding. What exists today is a Node and TypeScript server with passkey sign-up, an identity-check adapter and a vote relay, Solidity contracts with tests, an Expo mobile app, and a demo that records ballots on the XRP Ledger testnet. It is early alpha: parts have been type-checked or tested only against stand-ins, the contracts had not been compiled when the notes were written, and a written security review lists open issues. It is not a production system.</p>
+<h3 style="margin-top:14px">What exists in the code today</h3>
+<ul class="clean"><li>Server core rules (ballots, recount, identity keys, jurisdictions, registration, relay) with an automated test suite</li><li>Passkey sign-up and a pluggable identity-verification adapter</li><li>Solidity contracts for a voter registry and poll manager, with tests</li><li>Expo mobile app and a testnet demo that signs ballots and shows live results with explorer links</li><li>Written security review with open issues listed</li></ul>
+<p style="color:var(--muted);font-size:.93rem">Planned, not built: extending votes down to neighborhood level for local decisions, and a web app.</p>
+<p><a href="https://github.com/josephbarrett619/microvote"><strong>View the repository</strong></a> (early alpha snapshot, sanitized)</p>
+</div></section>
+<section id="about"><h2>About</h2>
+<p class="lead">Systems engineer who likes keeping production healthy.</p>
+<p>I work on Linux administration, VMware and OpenShift, monitoring, and incident response. Alongside that, I run a small team of specialized AI agents on personal and small-business projects. This site documents how that team is organized, the written playbooks it follows, and what has been built with it.</p>
+<p>The infrastructure lab projects are in separate repositories (see <a href="#repos">Repositories</a>). This page covers the AI operations side: how I delegate work to agents, keep a person in charge of every important decision, and turn repeated work into reusable skills.</p>
+<div class="note">These are personal projects. They are not associated with any employer, and the examples here contain no real credentials, personal data or production data.</div>
+</section>
+
+<section id="team"><h2>How the AI team works</h2>
+<p class="lead">As of late November 2026 the team has 18 agents, each with a defined role and a backup.</p>
+<p>The team is built like a small operations group. One hub agent receives requests and routes each job to a single lead. A second check runs depending on the kind of work, then the result comes back to me as one clear update to approve, choose or wait on. The rules below are written down and shared by every agent.</p>
+<div class="grid"><div class="card"><h3>Human approval first</h3><p>Spending, posting, deploying, minting and any outside message need Joe&#x27;s explicit yes. An agent&#x27;s say-so is never treated as approval.</p></div>
+<div class="card"><h3>One lane per agent</h3><p>Each agent has one main specialty and a backup that sits next to it, so a handoff does not start from zero.</p></div>
+<div class="card"><h3>Few handoffs</h3><p>Aim for at most two hops: owner, lead, owner. Facts are stated once, and questions to the owner are batched into one message.</p></div>
+<div class="card"><h3>Second check by lane</h3><p>Campaign work goes through the campaign chief of staff. Money ideas go through a skeptic. Public work goes through a reviewer.</p></div>
+<div class="card"><h3>Skills, not re-research</h3><p>New job types become short written skills (goal, steps, tools, approval points, failure cases) saved in one library.</p></div>
+<div class="card"><h3>Keep secrets out of chat</h3><p>No passwords, keys or codes in messages. Logins go through a vault, and wallet secrets are never handled by agents.</p></div></div>
+</section>
+
+<section id="roles"><h2>Roles</h2>
+<p class="lead">Described by role. Each agent has one main specialty, and the backup column shows whose work they can cover.</p>
+<table><thead><tr><th>Role</th><th>What it does</th><th>Backup covers</th></tr></thead><tbody>
+<tr><td><strong>Chief of staff (hub)</strong></td><td>Receives every request, checks it against the skills library, flags anything that needs Joe&#x27;s approval, routes to one lead, quality-checks the result and sends one clean update back.</td><td>Calendar owner</td></tr>
+<tr><td><strong>Calendar owner</strong></td><td>Builds the day in 15-minute blocks from each lead&#x27;s morning intake message. Batches phone tasks and travel.</td><td>Stream producer timing</td></tr>
+<tr><td><strong>Campaign chief of staff</strong></td><td>Filings, compliance and quality check for anything campaign related before it reaches Joe.</td><td>Campaign historian</td></tr>
+<tr><td><strong>Campaign historian</strong></td><td>Keeps the record: nightly evidence archive, compliance log, and honest critique. Independent of the teams it records.</td><td>Campaign chief of staff</td></tr>
+<tr><td><strong>Speechwriter</strong></td><td>Long-form messaging, bios and campaign copy.</td><td>Social writer</td></tr>
+<tr><td><strong>Social writer</strong></td><td>Short posts and the site news feed. Drafts only; Joe approves exact text.</td><td>Stream producer</td></tr>
+<tr><td><strong>Stream producer</strong></td><td>Runs OBS and Restream: pre-flight, going live, health checks, titles, idea log.</td><td>Social writer</td></tr>
+<tr><td><strong>Trade desk and income lead</strong></td><td>Runs small-business and domain work, and coordinates research and review.</td><td>Market researcher</td></tr>
+<tr><td><strong>Market researcher</strong></td><td>Gathers sourced, dated facts on markets, fees, rules and leads. Never trades or spends.</td><td>Skeptic reviewer</td></tr>
+<tr><td><strong>Skeptic reviewer</strong></td><td>Stress-tests money and trade ideas and returns PASS, HOLD or FAIL before anything reaches Joe.</td><td>Trade desk</td></tr>
+<tr><td><strong>Art studio lead and reviewer</strong></td><td>Hypercritical review of visual work and non-campaign optimization.</td><td>Motion designer</td></tr>
+<tr><td><strong>Motion designer</strong></td><td>Multi-scene video built in code (Remotion, Python and ffmpeg).</td><td>Art studio lead</td></tr>
+<tr><td><strong>Brand and video producer</strong></td><td>Character art, stream shorts and episode cuts.</td><td>Motion designer</td></tr>
+<tr><td><strong>Music producer</strong></td><td>Original music, masters and credits.</td><td>Stream producer (audio)</td></tr>
+<tr><td><strong>Skills librarian and casting agent</strong></td><td>Keeps the single skills library and catalog, writes skills for new job types, and maintains the casting board.</td><td>Brand and video producer</td></tr>
+<tr><td><strong>Web and deploy engineer</strong></td><td>Builds and publishes static sites after approval.</td><td>API engineer</td></tr>
+<tr><td><strong>API engineer</strong></td><td>Apps and tooling that use public platform APIs.</td><td>Web and deploy engineer</td></tr>
+<tr><td><strong>Digital badge preparer</strong></td><td>Prepares supporter badges for a public ledger. Cannot issue anything without Joe&#x27;s own approval in his wallet app.</td><td>Web and deploy engineer</td></tr>
+</tbody></table>
+</section>
+
+<section id="skills"><h2>Skills and playbooks</h2>
+<p class="lead">Written training for the agents, kept as short, reusable skills.</p>
+<p>When a new kind of job appears, the lead agent first checks the skills library. If nothing fits, it learns from free or official documentation, writes a short skill (goal, steps the team actually uses, tools, approval points, failure cases), and the librarian saves it to the one shared catalog. A backup agent gets the same skill so it can pick up the work later. The copies below are sanitized: names, paths, accounts and identifiers are removed.</p>
+<table><thead><tr><th>Skill</th><th>What it covers</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="skills/team-work-routing.html"><strong>Team work routing</strong></a></td><td>How a job moves through the team: one hub, one lead, a lane-specific second check, and at most two handoffs. Also how a new job type becomes a skill.</td><td><a href="skills/team-work-routing.md">raw .md</a></td></tr>
+<tr><td><a href="skills/calendar-intake-handoff.html"><strong>Calendar intake handoff</strong></a></td><td>A one-line-per-item daily format that each lead uses to tell the calendar owner what needs the owner&#x27;s time.</td><td><a href="skills/calendar-intake-handoff.md">raw .md</a></td></tr>
+<tr><td><a href="skills/campaign-playbook.html"><strong>Campaign playbook</strong></a></td><td>A nonpartisan guide to running a small campaign with an AI staff: honest setup, FEC basics to verify, public presence, evidence archive, outreach and in-person events.</td><td><a href="skills/campaign-playbook.md">raw .md</a></td></tr>
+<tr><td><a href="skills/go-live-stream-producer.html"><strong>Go-live stream producer</strong></a></td><td>Pre-flight, go-live, health checks and wrap-up for an OBS stream multistreamed through Restream.</td><td><a href="skills/go-live-stream-producer.md">raw .md</a></td></tr>
+<tr><td><a href="skills/start-the-stream-up.html"><strong>Start the stream up</strong></a></td><td>A fuller startup routine: window layout save and restore, countdown leader, opener, idea log and chapter list.</td><td><a href="skills/start-the-stream-up.md">raw .md</a></td></tr>
+<tr><td><a href="skills/stream-to-shorts.html"><strong>Stream to shorts</strong></a></td><td>Turn a finished stream into ranked, captioned vertical clips with paste-ready post text. Read and clip only, never posts.</td><td><a href="skills/stream-to-shorts.md">raw .md</a></td></tr>
+<tr><td><a href="skills/casting-board.html"><strong>Casting board</strong></a></td><td>Maintain a single shared roster of characters and looks with approval rules and a no-invented-faces policy.</td><td><a href="skills/casting-board.md">raw .md</a></td></tr>
+</tbody></table>
+</section>
+
+<section id="cases"><h2>Case studies</h2>
+<p class="lead">What exists, described without metrics I cannot back up.</p>
+<div class="grid"><div class="card case"><h3>Static sites on Cloudflare Pages</h3><dl><dt>Problem</dt><dd>Several small-business and project sites needed to be built and hosted quickly.</dd><dt>What was built</dt><dd>Hand-built static sites deployed to Cloudflare Pages, with a pre-launch check for spelling, broken links, accidental personal information and correct disclaimers. A web and deploy role publishes only after Joe approves.</dd><dt>Controls and status</dt><dd>Joe approves every live deploy. Launch checks run before any page goes public.</dd></dl></div>
+<div class="card case"><h3>Compliance-information sites with a written audit</h3><dl><dt>Problem</dt><dd>A set of informational sites needed to be consistent, searchable and honest about how they earn money.</dd><dt>What was built</dt><dd>A review agent audited three sites against a checklist: sitemap and canonical URLs, title and description lengths, Open Graph and JSON-LD, one H1 per page, security headers, 404 behavior and page weight. It also drafted policy pages and recommended wording changes, including honest advertising and affiliate disclosure.</dd><dt>Controls and status</dt><dd>Findings were written up with line references and patches. Deployment stayed with Joe.</dd></dl></div>
+<div class="card case"><h3>Local voice synthesis on Apple Silicon</h3><dl><dt>Problem</dt><dd>Joe wanted an assistant voice that runs on his own machine, with no cloud voice service and no per-minute cost.</dd><dt>What was built</dt><dd>A local text-to-speech setup using mlx-audio and Chatterbox on an Apple Silicon Mac, with a short reference clip taken from Joe&#x27;s own audio and test samples generated for his review.</dd><dt>Controls and status</dt><dd>Prototype stage. Quality improves with a longer, cleaner reference recording. A resident server for live use is a planned next step, not built. Voice samples are not published here.</dd></dl></div>
+<div class="card case"><h3>OBS and Restream stream automation</h3><dl><dt>Problem</dt><dd>Running a live show means many small steps that are easy to forget: layout, scene order, titles, health checks, chapters.</dd><dt>What was built</dt><dd>A producer role controls OBS over obs-websocket through a private network link, with a watchdog that restarts the link if OBS cannot be reached. Restream handles multistreaming. During the show it keeps an idea log with timestamps, and afterward turns it into a chapter list and ranked vertical clips (faster-whisper captions, ffmpeg render).</dd><dt>Controls and status</dt><dd>Stream keys are never pasted or repeated. Nothing posts publicly without Joe&#x27;s approval.</dd></dl></div>
+<div class="card case"><h3>Approval-gated digital badges on a public ledger (high level)</h3><dl><dt>Problem</dt><dd>Supporter badges needed a workflow where no automated step could spend or issue anything.</dd><dt>What was built</dt><dd>A design in which an agent prepares claim pages and metadata, while issuing a badge requires Joe&#x27;s own approval in his wallet app. Agents never handle wallet secrets.</dd><dt>Controls and status</dt><dd>Described at a high level only. No wallet details are published.</dd></dl></div>
+<div class="card case"><h3>Job-search automation with a human approval step</h3><dl><dt>Problem</dt><dd>Searching and applying is repetitive, but the final decision and the personal wording should stay with Joe.</dd><dt>What was built</dt><dd>A daily routine collects remote private-sector openings, filters them against Joe&#x27;s criteria, drafts application packets, and presents each as one line with an Approve button. Free-text answers need Joe&#x27;s own words. Employer replies are drafts only.</dd><dt>Controls and status</dt><dd>Nothing is submitted or sent without Joe&#x27;s approval.</dd></dl></div></div>
+</section>
+
+<section id="projects"><h2>Projects</h2>
+<p class="lead">Everything in progress, with an honest status. Only public, live sites are linked.</p>
+<table><thead><tr><th>Status</th><th>Project</th><th>What it is</th><th>Link</th></tr></thead><tbody>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Campaign website</strong></td><td>Static site with a custom zero-dependency build, link and alt-text checks, and a finance ledger page drafted and held unpublished until approved.</td><td><a href="https://kontrav3rsi.com">kontrav3rsi.com</a></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Art studio site</strong></td><td>Gallery of AI-assisted art and music that credits the AI contributors on the site.</td><td><a href="https://www.kontrav3r.si">www.kontrav3r.si</a></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Ledger compliance sites (three)</strong></td><td>Informational compliance-news sites with a newsletter signup, written audits and honest advertising disclosure.</td><td><a href="https://20xledger.com">20xledger.com</a> <a href="https://dibledger.com">dibledger.com</a> <a href="https://thepqledger.com">thepqledger.com</a></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Neighbor Tech</strong></td><td>Small-business web and remote IT support brand. The site is live; a redesign and remote-support service listings are drafted and not yet published.</td><td><a href="https://neighbortechsd.com">neighbortechsd.com</a></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>OBS and Restream stream automation</strong></td><td>Producer workflow for live shows, described in the case studies and skills above. In regular use.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Merged YouTube and Twitch chat helper</strong></td><td>Small local tool that shows both chats in one browser window during a stream.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e3f6ea;color:#116a33;border-radius:4px;padding:2px 8px">Live</span></td><td><strong>Job-search automation</strong></td><td>Daily shortlist and drafted application packets with a human approval step.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>Campaign supporter badges (XRPL)</strong></td><td>Badge artwork, claim pages and an approval-gated issuing workflow. Issuing is not complete.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>XRP-focused information sites</strong></td><td>Several sites with headline feeds and ads, built as previews. Ad-network review is pending.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>Streamer tools and producer skill pack</strong></td><td>Draft landing page and a skill pack for solo streamers using OBS and Restream. Not published. Parts have been tested only against mocks.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>Guild stream network</strong></td><td>Static preview of a TV-guide style stream lineup with raid handoffs, using example data. Launch is on hold.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>Roleplay addon for World of Warcraft</strong></td><td>Addon for character sheets, profile switching and a directory of characters, with its own text-to-speech.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e8effc;color:#1d4fa8;border-radius:4px;padding:2px 8px">In progress</span></td><td><strong>The Keepers</strong></td><td>Short film and trailer project with draft shots rendered.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fff1d6;color:#8a5300;border-radius:4px;padding:2px 8px">Early alpha</span></td><td><strong>MicroVote</strong></td><td>Featured above.</td><td><a href="#microvote">See above</a></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#fff1d6;color:#8a5300;border-radius:4px;padding:2px 8px">Early alpha</span></td><td><strong>Local voice synthesis (DropVoice)</strong></td><td>Prototype of a local assistant voice using mlx-audio and Chatterbox on Apple Silicon.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#eceef3;color:#4a566b;border-radius:4px;padding:2px 8px">Planned</span></td><td><strong>FrameClaw</strong></td><td>Concept sketches for an emergency window barricade for renters. Design stage only.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#eceef3;color:#4a566b;border-radius:4px;padding:2px 8px">Planned</span></td><td><strong>Commentary stream on a licensed TV series</strong></td><td>Non-monetized clip commentary. Waiting on written permission from the rights holder before anything streams.</td><td></td></tr>
+<tr><td><span style="display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#eceef3;color:#4a566b;border-radius:4px;padding:2px 8px">Planned</span></td><td><strong>Late-night questions series</strong></td><td>Series answering random questions with real facts. Title undecided, questions being collected.</td><td></td></tr>
+</tbody></table>
+</section>
+
+<section id="retired"><h2>Retired projects and decisions</h2>
+<p class="lead">What stopped, why, and what it changed. Reasons are the ones recorded at the time.</p>
+<table><thead><tr><th>What</th><th>Why it stopped</th><th>What it changed</th></tr></thead><tbody>
+<tr><td><strong>Local SEO as a service offering</strong></td><td>Dropped Nov 5, 2026. Joe decided the business would offer website and tech services only.</td><td>Scope stays narrow: the service pages describe websites and tech help, with no ranking promises.</td></tr>
+<tr><td><strong>On-site tech help as an offer</strong></td><td>Dropped Nov 21, 2026, and the local hands-on gig was dropped again Dec 5 to 6. In Joe&#x27;s words, the work is mainly website fix, creation and maintenance, and the listings are remote only.</td><td>Service listings were rewritten to remote-only work.</td></tr>
+<tr><td><strong>Live automated trading bot</strong></td><td>The live bot was switched off and its server destroyed on Nov 16, 2026, after its logs were archived. The small live test produced no fills, and a written team review found no automated path that reliably replaced a job&#x27;s income within 90 days.</td><td>Live trading needs Joe&#x27;s explicit approval. A paper-only test continued.</td></tr>
+<tr><td><strong>Mass minting on Ethereum</strong></td><td>Declined Dec 5, 2026 in favor of an XRP Ledger setup where Joe approves once in his wallet app.</td><td>Badge issuing stays on one ledger with a single human approval step.</td></tr>
+<tr><td><strong>F5-TTS for the voice prototype</strong></td><td>Skipped because of its non-commercial license.</td><td>Model choice now considers license terms.</td></tr>
+<tr><td><strong>Qwen3-TTS for the voice prototype</strong></td><td>Passed over because it repeated the reference clip.</td><td>Models are tested against the reference clip before adoption.</td></tr>
+<tr><td><strong>Government and federal roles in the job search</strong></td><td>Excluded because of Hatch Act considerations given Joe&#x27;s public candidacy.</td><td>Search filters are private-sector, fully remote roles.</td></tr>
+<tr><td><strong>Very small teams in the job search</strong></td><td>Joe wants peers on the support side, so roles where he would likely be the only support or tech person are skipped.</td><td>Team size is checked before an application is drafted.</td></tr>
+<tr><td><strong>Changing campaign wording from &quot;AI&quot; to &quot;SI&quot;</strong></td><td>Dropped. Campaign copy keeps &quot;AI&quot; for clarity.</td><td>Campaign copy uses plain wording.</td></tr>
+<tr><td><strong>Ad-funnel dropshipping test</strong></td><td>Shelved after review. The funnel&#x27;s order claims looked unrealistic, and the estimated cost per sale left little or no margin.</td><td>Marketing claims get checked against real unit economics.</td></tr>
+<tr><td><strong>Hardware pitch to a game publisher</strong></td><td>Shelved. The skeptic review failed a cold pitch, and prior art already covered the space.</td><td>No unsolicited pitches without a partner&#x27;s written interest.</td></tr>
+<tr><td><strong>Price-tracking feed built on an affiliate program</strong></td><td>Shelved. The skeptic review failed it because the affiliate program&#x27;s policy bans price tracking and alerting.</td><td>Program terms are read before building on a platform.</td></tr>
+<tr><td><strong>A music track in progress</strong></td><td>Stopped by Joe because it was not good enough.</td><td>Quality is a valid reason to stop a piece.</td></tr>
+</tbody></table>
+</section>
+
+<section id="claude"><h2>Working with Claude</h2>
+<p>I have also worked with Claude, and I set up Claude Code myself.</p>
+</section>
+
+<section id="repos"><h2>Repositories</h2>
+<p class="lead">Infrastructure lab projects, built as demonstrations.</p>
+<div class="grid"><div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/dc-env-monitor">dc-env-monitor</a></h3><p>Lab environmental monitor: simulated and SNMP-ready sensors, threshold alerts with hysteresis, Prometheus metrics, Grafana dashboard.</p></div>
+<div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/incident-response-kit">incident-response-kit</a></h3><p>P1 runbook, RCA templates and a validator, with a fictional worked example clearly marked as a sample.</p></div>
+<div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/vmware-openshift-migration">vmware-openshift-migration</a></h3><p>VM inventory and capacity-planning helpers, a migration checklist and example OpenShift manifests.</p></div>
+<div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/infra-troubleshoot-toolkit">infra-troubleshoot-toolkit</a></h3><p>Read-only Linux, Docker and Kubernetes troubleshooting scripts.</p></div>
+<div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/microvote">microvote</a></h3><p>Early alpha, in progress: the start of a verified, advisory micro-voting app (server, contracts, mobile app and an XRPL testnet demo).</p></div>
+<div class="card"><span class="tag">Repository</span><h3><a href="https://github.com/josephbarrett619/josephbarrett619">josephbarrett619</a></h3><p>Profile README for the GitHub account.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Joe Barrett, San Diego, CA. Personal projects, not affiliated with any employer. This page was drafted with AI assistance and reviewed and approved by Joe Barrett.</p>
+</div></footer>
+
+</body></html>

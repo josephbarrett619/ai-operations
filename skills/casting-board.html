@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casting board | Joe Barrett</title><meta name="description" content="Maintain a single shared roster of characters and looks with approval rules and a no-invented-faces policy.">
+<link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top" style="padding:28px 0 22px"><div class="wrap"><div class="meta" style="margin:0 0 6px"><a style="color:#cfe0ff" href="../index.html#skills">&larr; All skills</a></div><h1 style="font-size:1.8rem">Casting board</h1><p class="sub" style="font-size:1rem">Maintain a single shared roster of characters and looks with approval rules and a no-invented-faces policy.</p></div></header>
+<main class="wrap"><article class="doc"><blockquote>
+<p>Sanitized public copy. Names, paths, accounts and identifiers from the working version are removed. Written for an AI agent team and kept here as a worked example.</p>
+</blockquote>
+<h1>Casting board</h1>
+<p>Maintain one shared Casting Board Page as the roster home. Edit that Page in place; never create a second board for a new character.</p>
+<h2>Standing rules</h2>
+<ol>
+<li>Prefer real likenesses the owner already approved. Never invent a new human face. When a character is the owner in a role, match their real appearance exactly and never alter it.</li>
+<li>Original cartoon or stylized guests are the exception: they use approved style art, not a new photoreal face.</li>
+<li>No labels or categories on the roster unless the owner asked for them.</li>
+<li>Nothing on the board goes public without the owner's own go.</li>
+<li>Describe looks from approved art only. Do not add labels the source material does not give.</li>
+</ol>
+<h2>Paths (fill in for this project)</h2>
+<ul>
+<li>Board Page canvas id and local backup path</li>
+<li>Thumbnails folder (112×112 JPEG q55, inline as data URLs on the Page)</li>
+<li>On-model reference crops folder</li>
+<li>Voice files root: one folder per character id</li>
+</ul>
+<h2>Add or update a character</h2>
+<ol>
+<li>Back up the local board source to the next <code>.bakN</code> before editing.</li>
+<li>Read the live Page and confirm it matches the local file.</li>
+<li>Gather: name, played-by, role, locked look, props, booked-on / projects, notes, and any Voice field.</li>
+<li>Thumbnail: crop from approved art into the thumbs folder; verify the crop shows the right person. If there is no approved art, use a plain gray "Look TBD , no approved art yet" placeholder. Never invent a face.</li>
+<li>Save a larger reference crop when future clips must stay on-model.</li>
+<li>Edit the same Page: add or update the tile, keep the single roster, and use show/filter tags when a cast belongs to a named show.</li>
+<li>Mark drafts the owner has not approved by name as PROPOSED in the caption and details.</li>
+<li>Voice: link Suno (or other) take URLs and local file paths when they exist; otherwise "Voice TBD". Keep the folder name in notes aligned with the real folder on disk.</li>
+<li>Card line stays TBD until the owner sets it.</li>
+<li>Report the board link, what changed, art vs placeholder, and any conflict with the source bible.</li>
+</ol>
+<h2>Voices landing later</h2>
+<p>When new voice files arrive, verify each with ffprobe, update that tile's Voice field, and clear any "pending" note. Do not embed long audio on the Page; paths are enough.</p>
+<h2>Staffing a project</h2>
+<p>When asked who to cast, answer from the board: name, look, voice path, and whether art or approval is still TBD. Prefer on-model references over new generations.</p></article></main>
+<footer><div class="wrap"><p><a href="casting-board.md">View raw markdown</a> &nbsp;|&nbsp; <a href="../index.html">Joe Barrett</a></p></div></footer>
+</body></html>

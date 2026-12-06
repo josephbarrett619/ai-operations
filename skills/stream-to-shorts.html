@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream to shorts | Joe Barrett</title><meta name="description" content="Turn a finished stream into ranked, captioned vertical clips with paste-ready post text. Read and clip only, never posts.">
+<link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top" style="padding:28px 0 22px"><div class="wrap"><div class="meta" style="margin:0 0 6px"><a style="color:#cfe0ff" href="../index.html#skills">&larr; All skills</a></div><h1 style="font-size:1.8rem">Stream to shorts</h1><p class="sub" style="font-size:1rem">Turn a finished stream into ranked, captioned vertical clips with paste-ready post text. Read and clip only, never posts.</p></div></header>
+<main class="wrap"><article class="doc"><blockquote>
+<p>Sanitized public copy. Names, paths, accounts and identifiers from the working version are removed. Written for an AI agent team and kept here as a worked example.</p>
+</blockquote>
+<h1>Stream to shorts</h1>
+<p>Turns a finished stream into a ranked set of ready-to-post vertical shorts with captions and post text. Read and clip only: never post, publish, schedule, or create events, and spend no money unless the user says so.</p>
+<h2>Steps</h2>
+<ol>
+<li><strong>Find the source.</strong> With the Restream connector, run <code>list_user_events</code> (status <code>finished</code>, newest first) and match the user's description by title and time. If it's ambiguous or the video lives elsewhere, ask for the file or link. <code>create_user_clips_project</code> also accepts a <code>PublicUrl</code> or <code>VideoStorageFile</code>.</li>
+<li><strong>Clip.</strong> Check <code>list_user_clips_projects</code> for an existing project first. Otherwise call <code>create_user_clips_project</code> with sourceType <code>Event</code> (one per event), then poll <code>get_user_clips_project_details</code> about once a minute, for up to about 20 minutes. Restream returns titles, time ranges and a virality score.</li>
+<li><strong>Read transcripts.</strong> Call <code>list_event_transcriptions</code> (this starts transcription), then <code>get_event_transcript</code>. Scan the WHOLE stream for slurs, profanity and risky lines, including stretches that weren't clipped.</li>
+<li><strong>Rank.</strong> Pick 3 to 6 clips. Look for a hook in the first 2 seconds, one idea per clip, 15 to 60 seconds, and a funny, surprising or emotional payoff. Give each a flag (CLEAN, MILD, or do-not-post).</li>
+<li><strong>Download.</strong> Get a temporary link for each pick with <code>create_user_clip_download</code>, then curl it into a workspace folder.</li>
+<li><strong>Review like an editor.</strong> Fact-check claims against what you know, and verify against public records (for example, the FEC API at api.open.fec.gov) before calling something wrong. Push back on lines that read badly out of context.</li>
+<li><strong>Make the verticals.</strong> Render one 1080x1920 H.264/AAC 30fps file under 60s and under 100MB per clip, which works for Shorts, TikTok, Reels and X.
+   - Grab frames to choose a layout. If the webcam sits over the game or browser, stack the face cam on top and the content below. If the shot is a full-frame talking head, use a face-centered crop and leave headroom.
+   - Burn in big word or short-phrase captions from a faster-whisper (base) local transcription, and fix proper nouns by hand.
+   - Mute or bleep cuss words in the audio and asterisk them in the captions.
+   - Show a hook title for the first ~2s.
+   - QA with ffprobe, frame grabs and a contact sheet.</li>
+<li><strong>Post text.</strong> Write a POSTS.md with paste-ready copy for each platform: X under 280 chars, a YouTube title under 100 chars plus description, and TikTok. Follow the user's labeling and hashtag rules.</li>
+<li><strong>Hand off.</strong> Copy the files to the user's computer (CopyFromBox, one file at a time, each under 100MB), or attach them in chat. The user posts them unless they've explicitly asked otherwise.</li>
+</ol></article></main>
+<footer><div class="wrap"><p><a href="stream-to-shorts.md">View raw markdown</a> &nbsp;|&nbsp; <a href="../index.html">Joe Barrett</a></p></div></footer>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start the stream up | Joe Barrett</title><meta name="description" content="A fuller startup routine: window layout save and restore, countdown leader, opener, idea log and chapter list.">
+<link rel="stylesheet" href="../css/style.css"></head><body>
+<header class="top" style="padding:28px 0 22px"><div class="wrap"><div class="meta" style="margin:0 0 6px"><a style="color:#cfe0ff" href="../index.html#skills">&larr; All skills</a></div><h1 style="font-size:1.8rem">Start the stream up</h1><p class="sub" style="font-size:1rem">A fuller startup routine: window layout save and restore, countdown leader, opener, idea log and chapter list.</p></div></header>
+<main class="wrap"><article class="doc"><blockquote>
+<p>Sanitized public copy. Names, paths, accounts and identifiers from the working version are removed. Written for an AI agent team and kept here as a worked example.</p>
+</blockquote>
+<h1>Start the stream up</h1>
+<p>The producer runs the show; the streamer talks. Never paste or repeat a stream key, and never post publicly as the user without their OK.</p>
+<h2>Voice commands this skill covers</h2>
+<ul>
+<li><strong>"Start stream" / "start the stream up" / "make it so" / "go live"</strong>: these are aliases for the same action. Run the startup layout (section 0, Start up), then Pre-flight (1) and Go live (2). Match small transcription variations ("start the stream", "start streaming").</li>
+<li><strong>"Start up the layout"</strong>: section 0, Start up only. Don't go live.</li>
+<li><strong>"Shut down the layout"</strong>: section 0, Shut down. Never while live; stop the stream first only if the user said to.</li>
+<li><strong>"Save the layout"</strong>: section 0, Save.</li>
+</ul>
+<h2>Context: the OBS link and auto-restart</h2>
+<ul>
+<li>OBS is controlled remotely over obs-websocket (port 4455) through a private network link (e.g. Tailscale) from the producer's computer to the streaming Mac, via a small local relay.</li>
+<li>A watchdog on the producer's computer checks the link every 30 seconds. If OBS can't be reached it restarts the network link and the relay on its own (tested: back in control in about 30 seconds with no help from the user). Look at its log before assuming a manual fix is needed.</li>
+<li>The watchdog can't open OBS. OBS itself must be running on the Mac.</li>
+<li>If the watchdog process isn't running (e.g. after the computer was rebuilt), start it again before going live.</li>
+</ul>
+<h2>0. Window layout on the stream monitor (save, shut down, start up)</h2>
+<p>The streamer keeps the stream apps on a secondary monitor (OBS, a merged chat window, the channel page, the Restream dashboard). Keep the saved layout and two scripts in a folder on the Mac (the producer's notes record the exact path).
+- <strong>Save</strong>: with System Events, list every window whose x falls inside that monitor's range (process, bundle id, title, position, size). For browser windows also read each window's tabs, active tab index and bounds through the browser's AppleScript dictionary. Note any local helper a window depends on (for example a merged chat server on a localhost port: its folder and command). Write it all to a layout JSON and regenerate both scripts from it. Exclude the assistant's own app window: closing it would end the voice call.
+- <strong>Shut down script</strong>: close only the saved browser windows (match by tab URL, not by app, so the user's other browser windows stay open), quit OBS cleanly (never while streaming), and stop the local helper server.
+- <strong>Start up script</strong>: start the helper server if its port isn't listening, open OBS, recreate each browser window with its tabs and active tab, set each window's bounds, then wait for the OBS window and set its position and size. The first run may trigger a macOS automation permission prompt for the browser or OBS; the user just allows it.
+- After running either script, verify by listing windows again and report what's open and where.</p>
+<h2>1. Pre-flight</h2>
+<ol>
+<li>Make sure OBS is open on the Mac. If not, launch it: <code>open -a OBS --args --scene "&lt;Opener scene&gt;"</code>. Wait for the websocket to answer.</li>
+<li>Stream service: it must be <strong>Restream.io with Connect Account</strong>, never Custom with a typed-in key, because Restream rotates keys per event. Read <code>GetStreamServiceSettings</code>. If it's <code>rtmp_custom</code>, ask the user to open OBS Settings, then Stream, set Service to Restream.io, click Connect Account, sign in, and click OK. The sign-in window is theirs to complete. Settings can hide behind the main OBS window, so raise it if they can't find it.</li>
+<li>Multitrack Video (Enhanced Broadcasting) must be OFF for Restream (profile parameter Stream1 / EnableMultitrackVideo = false). When it's on, the stream fails to start.</li>
+<li>Restream: list draft and upcoming events and the connected channels (Twitch, YouTube). Make sure each channel is on. <strong>Title preset:</strong> if the producer's memory lists stream title presets, ask the user which preset they're using today (name each one) or whether they want a custom title, and wait for the answer before going live; then set that title and its matching description on the event (Restream's edit_event; for an encoder/OBS stream the live event appears once the stream starts, so set it on the in-progress event right after go-live if no draft exists). With no presets, confirm the event title with the user. Restream reuses the last title, so it may be stale. After changing the title, push it to each destination too (Restream's per-destination edit), then verify on Twitch and YouTube.</li>
+<li>Chat: in the middle browser window, open the combined YouTube + Twitch chat (e.g. the merged chat page) as a <strong>new tab</strong>; never replace the tab already there.</li>
+<li>Browser scene (if the show has one that uses a window capture of the browser): open a <strong>fresh</strong> browser window on the Mac every startup, because window captures lose their target when the old window closes or the app restarts. For example: <code>osascript -e 'tell application "Brave Browser"' -e 'set w to make new window' -e 'set URL of active tab of w to "&lt;channel page URL&gt;"' -e 'set bounds of w to {0, 30, 1920, 1080}' -e 'end tell'</code> (<code>open --args --new-window</code> is ignored when the browser is already running). Then use <code>GetInputPropertiesListPropertyItems</code> (property <code>window</code>) to find the newest window for that browser (highest id, prefer a title matching the page), <code>SetInputSettings</code> the capture to it, and confirm with <code>GetSourceScreenshot</code>. A captured page that plays sound will be picked up by desktop audio capture, so mute that tab if needed.</li>
+<li>Audio: the assistant's voice has its own app-audio source in OBS so the streamer can mute or lower it on its own fader. Make sure it's in every talking scene, and keep it a few dB under the streamer's mic so it sounds like a conversation. Also make sure the streamer's <strong>mic source is present and enabled in every talking scene</strong>, including game and news scenes , a source that exists only in some scenes will not be heard in the others. The opener or intro scene may keep the mic off on purpose until the streamer switches away from it.</li>
+</ol>
+<h2>2. Go live</h2>
+<ol>
+<li>Countdown leader: switch to scene <strong>"Countdown"</strong> (a short leader before the show), restart its media, run <code>StartStream</code>, wait 10 seconds, then switch to the <strong>Opener video scene</strong>.</li>
+<li>Restart the opener's media as it becomes program (if OBS launched on that scene, the video has already been playing).</li>
+<li>Wait about 15 seconds after <code>StartStream</code>, then run <code>GetStreamStatus</code>. You want outputActive true, outputBytes rising, and outputReconnecting false. If it's still reconnecting with 0 bytes, read the OBS log. A connection failure (-3) means the key or service is wrong, so go back to pre-flight step 2.</li>
+<li>When the opener ends (watch its media duration or time it), switch to the <strong>main talking scene</strong> (e.g. "Main talking scene"). OBS doesn't auto-advance.</li>
+<li>Confirm with Restream that the event is in progress, and tell the user in one line where it's live.</li>
+</ol>
+<h2>3. While live</h2>
+<ul>
+<li>When the user says <strong>"we're live"</strong>, start the idea log. Each time they begin a new idea or topic, note the stream time (OBS outputTimecode) and a short title. Keep it in a file on the producer's computer so it survives restarts.</li>
+<li>Every few minutes, check stream health (GetStreamStatus and GetStats). Message the user only about problems such as skipped frames, congestion, or reconnecting.</li>
+<li>Note clip-worthy moments for shorts.</li>
+</ul>
+<h2>4. Wrap-up</h2>
+<ol>
+<li>Run <code>StopStream</code> and confirm outputActive is false.</li>
+<li>Turn the idea log into a chapter list: the first line is 00:00, timestamps are ascending, and each has a short title (YouTube needs at least 3 chapters, each at least 10 seconds). Send it to the user for approval before it goes into any description.</li>
+<li>Offer shorts picks from the noted moments (see the stream-to-shorts skill).</li>
+<li>If the user wants the desk cleared, run the layout Shut down (section 0).</li>
+</ol>
+<h2>Failure quick-fixes</h2>
+<ul>
+<li>Can't reach OBS: wait 30 to 45 seconds for the watchdog, check its log, then check that OBS is actually open.</li>
+<li>Stream won't start: check Multitrack Video and the service type.</li>
+<li>Stop request returns 'not running' while OBS shows reconnecting: ask the user to click Stop Streaming in OBS.</li>
+</ul></article></main>
+<footer><div class="wrap"><p><a href="start-the-stream-up.md">View raw markdown</a> &nbsp;|&nbsp; <a href="../index.html">Joe Barrett</a></p></div></footer>
+</body></html>
